@@ -93,6 +93,10 @@ if(BUILD_VT)
     # Build sources at runtime
     add_custom_target(nerian_stereo_visiontransfer_stub ALL
         COMMAND ${CMAKE_COMMAND} ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/nerian-vision-software/libvisiontransfer -DCMAKE_CXX_FLAGS=${VT_CXX_FLAGS} -DDISABLE_NATIVE=1 -DDISABLE_PCL=1 -DDISABLE_OPENCV=1 -DDISABLE_PYTHON=1 -DDISABLE_OPEN3D=1
+            # A nested cmake invocation inherits nothing from the outer configure, including
+            # -DCMAKE_POLICY_VERSION_MINIMUM. CMake 4 refuses any cmake_minimum_required below 3.5,
+            # and this bundled tree has several, so the flag has to be passed here too.
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         COMMAND make
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/nerian-vision-software/libvisiontransfer
     )
