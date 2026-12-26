@@ -101,7 +101,11 @@ if(BUILD_VT)
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/nerian-vision-software/libvisiontransfer
     )
 
-    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/nerian-vision-software/libvisiontransfer/lib/libvisiontransfer.so
+    # CMAKE_SHARED_LIBRARY_SUFFIX rather than a literal ".so": the library the submodule build
+    # produces is libvisiontransfer.dylib on macOS, and the hardcoded name made install fail with
+    #   file INSTALL cannot find ".../libvisiontransfer.so": No such file or directory
+    # after everything had already compiled and linked successfully.
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/nerian-vision-software/libvisiontransfer/lib/libvisiontransfer${CMAKE_SHARED_LIBRARY_SUFFIX}
         DESTINATION ${CMAKE_INSTALL_PREFIX}/lib
     )
 
